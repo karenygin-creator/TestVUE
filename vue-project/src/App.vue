@@ -1,39 +1,44 @@
 <script setup>
-import{ref,computed} from 'vue'
-const students=ref([
+import{ref} from 'vue'
+
+import UserCard from './components/UserCard.vue';
+const users=ref([
     {
         id:1,
         name:"Aboba",
-        pos:true
+        age:20,
+        
     },
     {
-    id:2,
-    name:"Aboba2",
-    pos:false
-}
+        id:2,
+        name:"Aboba2",
+        age:22,
+        
+    },
+    {
+        id:3,
+        name:"Aboba3",
+        age:23,
+        
+    }
 ])
-function addStudent(){
-    students.value.push({
-    id:3,
-    name:"Aboba3"
-})
-}
-function deleteStudent(id){
-students.value=students.value.filter(student=>student.id!==id)
+function removeUser(id){
+    users.value=users.value.filter(user=>user.id!==id)
 }
 </script>
 <template>
-    <div v-for="student in students":key="student.id">
-      <span v-if="student.pos">{{ student.name }}</span> 
-      <button @click="deleteStudent(student.id)">Delete Student</button>
-        <p v-for="(value,key) in student":key="key">
-            {{ key }}:{{ value }}
-        </p>
-    </div>
-    <button @click="addStudent">Add Student</button>
+<h1>
+    Пользователи
+</h1>
+<UserCard
+      v-for="user in users"
+      :key="user.id"
+      :id="user.id"
+      :name="user.name"
+      :age="user.age"
+      @delete-user="removeUser"
+      />
 </template>
 <style scoped>
-h1{
-    color: blueviolet;
-}
+
 </style>
