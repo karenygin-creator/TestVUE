@@ -1,65 +1,76 @@
 <script setup>
-import{ref} from 'vue'
+import{ref,computed} from 'vue'
 
-import UserCard from './components/UserCard.vue';
-import AddUser from './components/AddUser.vue';
-const users=ref([
+import NoteList from './components/NoteList.vue'
+import NoteEditor from './components/NoteEditor.vue'
+const notes=ref([
     {
         id:1,
-        name:"Aboba",
-        age:20,
+        title:"Первая запись",
+        text:"Текст первой записи"
         
     },
     {
         id:2,
-        name:"Aboba2",
-        age:22,
-        
-    },
-    {
-        id:3,
-        name:"Aboba3",
-        age:23,
+        title:"Планы",
+        text:"Изучить Vue 3"
         
     }
 ])
-function removeUser(id){
-    users.value=users.value.filter(user=>user.id!==id)
+const selectedId=ref(null)
+const search=ref('')
+const selectedNote=computed(()=>{
+    return notes.value.find(note=>note.id===selectedId.value)
+})
+function selectNote(id){
+    selectedId.value=id
 }
-function editUser(id,newName,newAge){
-    const user=users.value.find(user=>user.id===id)
-    if(user){
-        user.name=newName
-        user.age=newAge
+function removeNote(id){
+    notes.value=notes.value.filter(note=>note.id!==id)
+}
+function updateNote(id,title,text){
+    const note=notes.value.find(note=>note.id===id)
+    if(note){
+        note.title=title
+        note.text=text
     }
     
 }
-function addUser(name,age){
-    const newUser={
-        id:users.value.length+1,
-        name:name,
-        age:age
+function addNote(){
+    const newNote={
+        id:notes.value.length+1,
+        title:'Новая запись',
+        text:''
     }
-    users.value.push(newUser)
+    notes.value.push(newNote)
+    selectedId.value=newNote.id
 }
 </script>
 <template>
-    <h1>
-        Пользователи
-    </h1>
-    <AddUser
-        @add-user="addUser"
-    />
-    <UserCard
-        v-for="user in users"
-        :key="user.id"
-        :id="user.id"
-        :name="user.name"
-        :age="user.age"
-        @delete-user="removeUser"
-        @edit-user="editUser"
-      />
+    <div class="app">
+        <h1>
+        Блокнот
+        </h1>
+        <input type="text"
+        placeholder="Поиск записей">
+        <div class="blocknot">
+            <NoteList
+            :select-id="selectedId"
+            @select-note="selectNote"
+            @delete-note="removeNote"
+            />
+            <NoteEditor
+            v-if="selectedNote"
+            :note="selectedNote"
+            @update-note="updateNote"/>
+        </div>
+    </div>
+    
+    
 </template>
 <style scoped>
-
+.blocknot{
+    display: flex;
+    gap: 30;
+}
 </style>
