@@ -1,14 +1,14 @@
 <template>
-    <div class="card">
-        <h2>
-            Ноутбук
-        </h2>
-        <p>
-            Цена: 80 000 р.
-        </p>
-        <button>
-            Купить
-        </button>
+     <div class="card">
+        <header>
+            <slot name="title"></slot>
+        </header>
+        <main>
+            <slot></slot>
+        </main>
+        <footer>
+            <slot name="actions"></slot>
+        </footer>
     </div>
 </template>
 <style scoped>
