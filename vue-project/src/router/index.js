@@ -5,16 +5,19 @@ import AboutView from '@/views/AboutView.vue'
 const routes = [
     {
         path:'/',
+        name:"home",
         component:HomeViews
 
     },
     {
-        path:'/about',
+        path:'/about-us',
+        name:"about",
         component:AboutView
 
     },
     {
         path:'/contacts',
+        name:"contacts",
         component:ContactsView
 
     }

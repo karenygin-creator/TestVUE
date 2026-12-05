@@ -33,11 +33,11 @@ function removeId(id:number){
           <v-app-bar-title>MySite</v-app-bar-title>
 
           <template v-slot:append>
-            <v-btn to="/" variant="text">Главная</v-btn>
+            <v-btn :to="{name:'home'}" variant="text">Главная</v-btn>
 
-            <v-btn to="/about" variant="text">О нас</v-btn>
+            <v-btn :to="{name:'about'}" variant="text">О нас</v-btn>
 
-            <v-btn to="/contacts" variant="text">Контакты</v-btn>
+            <v-btn :to="{name:'contacts'}" variant="text">Контакты</v-btn>
           </template>
         </v-app-bar>
         <v-main>
