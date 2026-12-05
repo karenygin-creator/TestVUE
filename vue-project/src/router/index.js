@@ -2,6 +2,9 @@ import { createWebHistory, createRouter } from 'vue-router'
 import HomeViews from '@/views/HomeViews.vue'
 import ContactsView from '@/views/ContactsView.vue'
 import AboutView from '@/views/AboutView.vue'
+import UserView from '@/views/UserView.vue'
+import UsersView from '@/views/UsersView.vue'
+import ProductsView from '@/views/ProductsView.vue'
 const routes = [
     {
         path:'/',
@@ -20,6 +23,23 @@ const routes = [
         name:"contacts",
         component:ContactsView
 
+    },
+    {
+        path:'/users',
+        name:"users",
+        component:UsersView
+
+    },
+    {
+        path:'/users/:id',
+        name:"user",
+        component:UserView
+
+    },
+    {
+        path:"/products",
+        name:'products',
+        component:ProductsView
     }
 ]
 
