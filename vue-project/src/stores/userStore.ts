@@ -1,5 +1,5 @@
 import { defineStore } from "pinia"
-import {ref} from 'vue'
+import {ref,computed} from 'vue'
 export const useUserStore=defineStore('user',()=>{
 
     const users=ref([
@@ -25,7 +25,57 @@ export const useUserStore=defineStore('user',()=>{
                 email:"vasya@mail.ru"
                 },
     ])
+    const getUsersByCity=computed(()=>{
+        return(city?:string)=>{
+            if(!city){
+                return users.value
+            }
+            return users.value.filter(
+                user=>user.city===city
+            )
+        }
+        
+    })
+    function addUser(
+        name:string,
+        age:number,
+        city:string,
+        email:string
+    ){
+        users.value.push({
+            id:Date.now(),
+            name,
+            age,
+            city,
+            email
+        })
+    }
+    function deleteUser(id:number){
+        users.value=users.value.filter(
+            user=>user.id!==id
+        )
+    }
+    function editUser(
+        id:number,
+        name:string,
+        age:number,
+        city:string,
+        email:string
+    ){
+        const user=users.value.find(
+            user=>user.id===id)
+        if(user){
+            user.name=name
+            user.age=age
+            user.city=city
+            user.email=email
+        }
+    }
     return {
-        users
+        users,
+        getUsersByCity,
+        addUser,
+        deleteUser,
+        editUser
     }
 })
